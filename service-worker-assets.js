@@ -1,13 +1,13 @@
 self.assetsManifest = {
-    "version":  "5f67a3152995d5b4",
+    "version":  "4a143ae968e5d4ce",
     "assets":  [
                    {
-                       "hash":  "sha256-B9hhNaX6FZG0lMrvmLnLCMpRv1Zkd2HYQglQHvJ56cE=",
-                       "url":  "_framework/Drivelog.Client.dri8bf5xl6.wasm"
+                       "hash":  "sha256-Xa+qqmRvysOf7ZYV/5Zp07x5DViHD6+sFwjV+kcPUc8=",
+                       "url":  "_framework/Drivelog.Client.3k1fnlrco1.wasm"
                    },
                    {
-                       "hash":  "sha256-nt7VgCdr3x/uohzHdwCOm/wodzw3S3rgVsJ/h686Zxc=",
-                       "url":  "_framework/Drivelog.Core.ys9z9r57ku.wasm"
+                       "hash":  "sha256-TNUXUtEfJjXf0I2Kt9S6RNE05YN63iyEykuMmkBL1Lk=",
+                       "url":  "_framework/Drivelog.Core.g9itheo0dd.wasm"
                    },
                    {
                        "hash":  "sha256-AFSlyJG50XdN76rmLmUB7ZlhanFszRMN4dTHhz22P38=",
@@ -218,10 +218,6 @@ self.assetsManifest = {
                        "url":  "_framework/blazor.webassembly.w3qd1tpl0e.js"
                    },
                    {
-                       "hash":  "sha256-uKPONTLM85ydkBWwcpYBk0jLslHtEfG3Ghl1YlM+auo=",
-                       "url":  "_framework/dotnet.gu8a1k2mw9.js"
-                   },
-                   {
                        "hash":  "sha256-X9HNNO0PWod7guUohAjrSJMj6QxYLCm+SljNYaT8Nho=",
                        "url":  "_framework/dotnet.native.3bptkeu1pi.wasm"
                    },
@@ -232,6 +228,10 @@ self.assetsManifest = {
                    {
                        "hash":  "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U=",
                        "url":  "_framework/dotnet.runtime.v2rwe8u38b.js"
+                   },
+                   {
+                       "hash":  "sha256-JpyKHl5WWxtCJO7rRUysYBYpyh2mbWKDWtWrqoX5AYo=",
+                       "url":  "_framework/dotnet.uisjx1isqv.js"
                    },
                    {
                        "hash":  "sha256-SZLtQnRc0JkwqHab0VUVP7T3uBPSeYzxzDnpxPpUnHk=",
@@ -282,7 +282,7 @@ self.assetsManifest = {
                        "url":  "icon-maskable-512.png"
                    },
                    {
-                       "hash":  "sha256-0TJQHQuGmSw1JuWkSitDer1aIO/Eq3Kutw7wCFJzx+Q=",
+                       "hash":  "sha256-5NHHHPf4DJSEjUz15elqB/Xdqc64ppKWIyZkWaT1Mxs=",
                        "url":  "index.html"
                    },
                    {
