@@ -1,13 +1,13 @@
 self.assetsManifest = {
-    "version":  "dfd9670fcc41bcb7",
+    "version":  "5f67a3152995d5b4",
     "assets":  [
                    {
-                       "hash":  "sha256-8nH6aU5r8ruY6NO+e0Xx+0AqevhVLcw6Je35YotP5CE=",
-                       "url":  "_framework/Drivelog.Client.yr2862cg4d.wasm"
+                       "hash":  "sha256-B9hhNaX6FZG0lMrvmLnLCMpRv1Zkd2HYQglQHvJ56cE=",
+                       "url":  "_framework/Drivelog.Client.dri8bf5xl6.wasm"
                    },
                    {
-                       "hash":  "sha256-l6NDQ2oRDcnyBp/OpuN9te/B4b9g3sqeBiyNbeMlts0=",
-                       "url":  "_framework/Drivelog.Core.90mov6s731.wasm"
+                       "hash":  "sha256-nt7VgCdr3x/uohzHdwCOm/wodzw3S3rgVsJ/h686Zxc=",
+                       "url":  "_framework/Drivelog.Core.ys9z9r57ku.wasm"
                    },
                    {
                        "hash":  "sha256-AFSlyJG50XdN76rmLmUB7ZlhanFszRMN4dTHhz22P38=",
@@ -218,8 +218,8 @@ self.assetsManifest = {
                        "url":  "_framework/blazor.webassembly.w3qd1tpl0e.js"
                    },
                    {
-                       "hash":  "sha256-pMgKQ7zFUeTX8Qx4HxQS9dZNVo9SnGVD2c1BAN+0SzM=",
-                       "url":  "_framework/dotnet.4mg5sizcq4.js"
+                       "hash":  "sha256-uKPONTLM85ydkBWwcpYBk0jLslHtEfG3Ghl1YlM+auo=",
+                       "url":  "_framework/dotnet.gu8a1k2mw9.js"
                    },
                    {
                        "hash":  "sha256-X9HNNO0PWod7guUohAjrSJMj6QxYLCm+SljNYaT8Nho=",
@@ -282,7 +282,7 @@ self.assetsManifest = {
                        "url":  "icon-maskable-512.png"
                    },
                    {
-                       "hash":  "sha256-TTN0T+nQJG5A9qoVVf4ma8dDManempB6yW8celRnPGA=",
+                       "hash":  "sha256-0TJQHQuGmSw1JuWkSitDer1aIO/Eq3Kutw7wCFJzx+Q=",
                        "url":  "index.html"
                    },
                    {
