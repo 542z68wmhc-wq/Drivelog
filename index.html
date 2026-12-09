@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>DriveLog – Fahrtenbuch</title>
+    <base href="/drivelog/" />
+    <link href="_framework/dotnet.4mg5sizcq4.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-pMgKQ7zFUeTX8Qx4HxQS9dZNVo9SnGVD2c1BAN+0SzM=" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/drivelog.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/features.css" />
+    <!-- If you add any scoped CSS files, uncomment the following to load them
+    <link href="Drivelog.Client.styles.css" rel="stylesheet" /> -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+    <link href="manifest.webmanifest" rel="manifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.w3qd1tpl0e.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.4mg5sizcq4.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.6ilbvndvcf.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.v2rwe8u38b.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/blazor.webassembly.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
+    "./_framework/blazor.webassembly.w3qd1tpl0e.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
+    "./_framework/dotnet.4mg5sizcq4.js": "sha256-pMgKQ7zFUeTX8Qx4HxQS9dZNVo9SnGVD2c1BAN+0SzM=",
+    "./_framework/dotnet.js": "sha256-pMgKQ7zFUeTX8Qx4HxQS9dZNVo9SnGVD2c1BAN+0SzM=",
+    "./_framework/dotnet.native.6ilbvndvcf.js": "sha256-YvNi2Q+yHnXi8iT7ROza0OEWWv2tCpuTI2Ggaeura3U=",
+    "./_framework/dotnet.native.js": "sha256-YvNi2Q+yHnXi8iT7ROza0OEWWv2tCpuTI2Ggaeura3U=",
+    "./_framework/dotnet.runtime.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U=",
+    "./_framework/dotnet.runtime.v2rwe8u38b.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U="
+  }
+}</script>
+</head>
+
+<body>
+    <div id="app">
+        <svg class="loading-progress">
+            <circle r="40%" cx="50%" cy="50%" />
+            <circle r="40%" cx="50%" cy="50%" />
+        </svg>
+        <div class="loading-progress-text"></div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="." class="reload">Reload</a>
+        <span class="dismiss">🗙</span>
+    </div>
+    <script src="js/driveLogDb.js"></script>
+    <script src="lib/jspdf.umd.min.js"></script>
+    <script src="lib/jspdf.plugin.autotable.min.js"></script>
+    <script src="lib/jsQR.js"></script>
+    <script src="js/driveLogGeo.js"></script>
+    <script src="js/driveLogQr.js"></script>
+    <script src="js/driveLogPdf.js"></script>
+    <script src="js/driveLogQrScanner.js"></script>
+    <script src="_framework/blazor.webassembly.w3qd1tpl0e.js" autostart="false"></script>
+    <script>
+        (() => {
+            let timeoutId;
+            const showStartupError = error => {
+                window.clearTimeout(timeoutId);
+                console.error("DriveLog-WebAssembly-Initialisierung fehlgeschlagen:", error);
+                const app = document.getElementById("app");
+                if (!app) return;
+
+                const message = document.createElement("div");
+                message.className = "notice notice-error";
+                message.setAttribute("role", "alert");
+                message.textContent = `DriveLog konnte nicht gestartet werden: ${error}. Bitte prüfe die Browserkonsole und lade die Seite erneut.`;
+                const reload = document.createElement("button");
+                reload.type = "button";
+                reload.textContent = "Seite neu laden";
+                reload.addEventListener("click", () => window.location.reload());
+                app.replaceChildren(message, reload);
+            };
+
+            timeoutId = window.setTimeout(
+                () => showStartupError("Die WebAssembly-Initialisierung dauert länger als 60 Sekunden."),
+                60000);
+
+            if (!window.Blazor || typeof window.Blazor.start !== "function") {
+                showStartupError("Das Blazor-WebAssembly-Startskript wurde nicht geladen.");
+                return;
+            }
+
+            Promise.resolve()
+                .then(() => window.Blazor.start())
+                .then(() => window.clearTimeout(timeoutId))
+                .catch(showStartupError);
+        })();
+    </script>
+    <script>
+        if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+            navigator.serviceWorker.register("service-worker.js", { updateViaCache: "none" })
+                .then(registration => {
+                    const showUpdate = () => {
+                        const existing = document.getElementById("driveLogUpdateBanner");
+                        if (existing) return;
+                        const banner = document.createElement("div");
+                        banner.id = "driveLogUpdateBanner";
+                        banner.setAttribute("role", "status");
+                        banner.className = "notice notice-warning update-banner";
+                        banner.innerHTML = "<span>Eine neue Version von DriveLog ist verfügbar.</span><button type=\"button\">Jetzt aktualisieren</button>";
+                        banner.querySelector("button").addEventListener("click", () => {
+                            const worker = registration.waiting || registration.active;
+                            if (worker) worker.postMessage({ type: "SKIP_WAITING" });
+                            window.location.reload();
+                        });
+                        document.body.appendChild(banner);
+                    };
+                    if (registration.waiting) showUpdate();
+                    registration.addEventListener("updatefound", () => {
+                        const worker = registration.installing;
+                        if (!worker) return;
+                        worker.addEventListener("statechange", () => {
+                            if (worker.state === "installed" && navigator.serviceWorker.controller) showUpdate();
+                        });
+                    });
+                })
+                .catch(error => console.error("Service-Worker-Registrierung fehlgeschlagen:", error));
+        }
+    </script>
+</body>
+
+</html>
